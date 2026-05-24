@@ -6,7 +6,7 @@ pygame.init()
 TAMANO_CUADRO = 20
 ANCHO, ALTO = 640, 480
 pantalla = pygame.display.set_mode((ANCHO, ALTO))
-pygame.display.set_caption("Snake - Fase 4")
+pygame.display.set_caption("Snake - Versión Final")
 reloj = pygame.time.Clock()
 
 NEGRO = (0, 0, 0)
@@ -15,12 +15,30 @@ ROJO = (255, 0, 0)
 BLANCO = (255, 255, 255)
 
 fuente_puntos = pygame.font.SysFont("Arial", 25)
+fuente_menu_titulo = pygame.font.SysFont("Arial", 50)
+fuente_menu_sub = pygame.font.SysFont("Arial", 20)
 
 serpiente = [[100, 100], [80, 100], [60, 100]]
 direccion = [TAMANO_CUADRO, 0]
-
 comida = [random.randrange(0, ANCHO, TAMANO_CUADRO), random.randrange(0, ALTO, TAMANO_CUADRO)]
 puntuacion = 0
+en_menu = True
+
+while en_menu:
+    pantalla.fill(NEGRO)
+    texto_titulo = fuente_menu_titulo.render("SNAKE GAME", True, VERDE)
+    texto_instrucciones = fuente_menu_sub.render("Presiona ESPACIO para jugar", True, BLANCO)
+    pantalla.blit(texto_titulo, (ANCHO // 2 - texto_titulo.get_width() // 2, ALTO // 3))
+    pantalla.blit(texto_instrucciones, (ANCHO // 2 - texto_instrucciones.get_width() // 2, ALTO // 2))
+    pygame.display.flip()
+
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+        elif evento.type == pygame.KEYDOWN:
+            if evento.key == pygame.K_SPACE:
+                en_menu = False
 
 while True:
     for evento in pygame.event.get():
@@ -58,6 +76,6 @@ while True:
         pygame.draw.rect(pantalla, VERDE, pygame.Rect(segmento[0], segmento[1], TAMANO_CUADRO, TAMANO_CUADRO))
     pygame.draw.rect(pantalla, ROJO, pygame.Rect(comida[0], comida[1], TAMANO_CUADRO, TAMANO_CUADRO))
     marcador = fuente_puntos.render(f"Puntos: {puntuacion}", True, BLANCO)
-    pantalla.blit(marcador, [10, 10])
+    pantalla.blit(marcador, (10, 10))
     pygame.display.flip()
     reloj.tick(10)
