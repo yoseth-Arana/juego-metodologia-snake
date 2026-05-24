@@ -1,0 +1,40 @@
+import pygame
+import sys
+
+pygame.init()
+TAMANO_CUADRO = 20
+ANCHO, ALTO = 640, 480
+pantalla = pygame.display.set_mode((ANCHO, ALTO))
+pygame.display.set_caption("Snake - Fase 1")
+reloj = pygame.time.Clock()
+
+NEGRO = (0, 0, 0)
+VERDE = (0, 255, 0)
+
+serpiente = [[100, 100], [80, 100], [60, 100]]
+direccion = [TAMANO_CUADRO, 0]
+
+while True:
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+        elif evento.type == pygame.KEYDOWN:
+            if evento.key == pygame.K_UP and direccion != [0, TAMANO_CUADRO]:
+                direccion = [0, -TAMANO_CUADRO]
+            elif evento.key == pygame.K_DOWN and direccion != [0, -TAMANO_CUADRO]:
+                direccion = [0, TAMANO_CUADRO]
+            elif evento.key == pygame.K_LEFT and direccion != [TAMANO_CUADRO, 0]:
+                direccion = [-TAMANO_CUADRO, 0]
+            elif evento.key == pygame.K_RIGHT and direccion != [-TAMANO_CUADRO, 0]:
+                direccion = [TAMANO_CUADRO, 0]
+
+    nueva_cabeza = [serpiente[0][0] + direccion[0], serpiente[0][1] + direccion[1]]
+    serpiente.insert(0, nueva_cabeza)
+    serpiente.pop()
+
+    pantalla.fill(NEGRO)
+    for segmento in serpiente:
+        pygame.draw.rect(pantalla, VERDE, pygame.Rect(segmento[0], segmento[1], TAMANO_CUADRO, TAMANO_CUADRO))
+    pygame.display.flip()
+    reloj.tick(10)
