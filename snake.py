@@ -6,7 +6,7 @@ pygame.init()
 TAMANO_CUADRO = 20
 ANCHO, ALTO = 640, 480
 pantalla = pygame.display.set_mode((ANCHO, ALTO))
-pygame.display.set_caption("Snake - Fase 2")
+pygame.display.set_caption("Snake - Fase 3")
 reloj = pygame.time.Clock()
 
 NEGRO = (0, 0, 0)
@@ -40,6 +40,13 @@ while True:
         comida = [random.randrange(0, ANCHO, TAMANO_CUADRO), random.randrange(0, ALTO, TAMANO_CUADRO)]
     else:
         serpiente.pop()
+
+    if (nueva_cabeza[0] < 0 or nueva_cabeza[0] >= ANCHO or
+        nueva_cabeza[1] < 0 or nueva_cabeza[1] >= ALTO or
+        nueva_cabeza in serpiente[1:]):
+        print("¡Juego Terminado! Has chocado.")
+        pygame.quit()
+        sys.exit()
 
     pantalla.fill(NEGRO)
     for segmento in serpiente:
